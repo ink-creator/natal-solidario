@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ClassAccessController;
+use App\Http\Controllers\GoalController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
@@ -16,6 +17,7 @@ Route::post('/turmas/entrar', [ClassAccessController::class, 'login'])
     ->name('classes.login.store');
 Route::middleware('class.auth')->group(function () {
     Route::get('/turma', [ClassAccessController::class, 'home'])->name('classes.home');
+    Route::put('/turma/metas', [ClassAccessController::class, 'updateGoals'])->name('classes.goals.update');
     Route::post('/turmas/sair', [ClassAccessController::class, 'logout'])->name('classes.logout');
 });
 
@@ -31,5 +33,11 @@ Route::middleware('admin.auth')->prefix('admin')->name('admin.')->group(function
     Route::get('/turmas/{classOption}/editar', [AdminController::class, 'editClass'])->name('classes.edit');
     Route::put('/turmas/{classOption}', [AdminController::class, 'updateClass'])->name('classes.update');
     Route::delete('/turmas/{classOption}', [AdminController::class, 'deleteClass'])->name('classes.destroy');
+    Route::get('/metas', [GoalController::class, 'index'])->name('goals.index');
+    Route::get('/metas/criar', [GoalController::class, 'create'])->name('goals.create');
+    Route::post('/metas', [GoalController::class, 'store'])->name('goals.store');
+    Route::get('/metas/{goal}/editar', [GoalController::class, 'edit'])->name('goals.edit');
+    Route::put('/metas/{goal}', [GoalController::class, 'update'])->name('goals.update');
+    Route::delete('/metas/{goal}', [GoalController::class, 'destroy'])->name('goals.destroy');
     Route::post('/sair', [AdminController::class, 'logout'])->name('logout');
 });

@@ -21,7 +21,10 @@
             </div>
             <div class="form-actions"><button class="button" type="submit">Adicionar turmas</button></div>
         </form>
-        <p class="form-foot"><a href="{{ route('admin.requests') }}">Voltar às solicitações pendentes</a></p>
+        <p class="form-foot">
+            <a href="{{ route('admin.requests') }}">Solicitações pendentes</a> ·
+            <a href="{{ route('admin.goals.index') }}">Metas</a>
+        </p>
     </section>
 
     <section class="card">

@@ -54,6 +54,10 @@ Inicie a aplicação com `php artisan serve` e abra a URL indicada.
 
 Na tela **Adicionar turmas**, a administração também pode editar ou excluir opções. Renomear uma turma atualiza as solicitações e contas vinculadas. Excluir uma turma remove junto todas as solicitações e contas associadas, inclusive acessos aprovados.
 
+## Metas de arrecadação
+
+Na administração, abra **Metas** para cadastrar, editar ou excluir metas. Cada meta tem nome, quantidade-alvo e unidade; mínimo e máximo são opcionais. Ao criar um tópico, também é possível adicionar vários subtópicos na mesma tela. Para uma cesta, informe em cada subtópico a quantidade necessária daquele item por cesta. As turmas aprovadas veem a composição e registram separadamente quanto têm de cada item. O sistema calcula a equivalência por item (por exemplo, 10 kg para uma necessidade de 3 kg equivalem a 3 cestas e 1/3); o total de cestas possíveis é limitado pelo item com menor proporção. Nenhuma meta de exemplo é criada automaticamente. Excluir uma meta também apaga as quantidades registradas pelas turmas.
+
 Para executar os testes automatizados:
 
 ```powershell
