@@ -10,7 +10,15 @@
             @csrf
             <div class="field">
                 <label for="class_name">Nome da turma</label>
-                <input id="class_name" name="class_name" value="{{ old('class_name') }}" required maxlength="255" autocomplete="organization">
+                <select id="class_name" name="class_name" required>
+                    <option value="">Selecione sua turma</option>
+                    @foreach ($classes as $class)
+                        <option value="{{ $class->name }}" @selected(old('class_name') === $class->name)>{{ $class->name }}</option>
+                    @endforeach
+                </select>
+                @if ($classes->isEmpty())
+                    <p class="muted">As opções de turma ainda não foram cadastradas. Tente novamente mais tarde.</p>
+                @endif
             </div>
             <div class="field">
                 <label for="institutional_email">E-mail institucional</label>
@@ -20,7 +28,7 @@
                 <label for="password">Senha</label>
                 <input id="password" name="password" type="password" required minlength="8" autocomplete="new-password">
             </div>
-            <div class="form-actions"><button class="button" type="submit">Enviar solicitação</button></div>
+            <div class="form-actions"><button class="button" type="submit" @disabled($classes->isEmpty())>Enviar solicitação</button></div>
         </form>
         <p class="form-foot">Já tem acesso? <a href="{{ route('classes.login') }}">Entrar como turma</a></p>
     </section>

@@ -47,9 +47,12 @@ php artisan config:clear
 Inicie a aplicação com `php artisan serve` e abra a URL indicada.
 
 1. Na página inicial, escolha **Solicitar acesso**, informe turma, e-mail institucional e senha.
-2. Tente entrar antes da aprovação: o sistema não permitirá o acesso à área da turma.
-3. Abra **Área administrativa**, entre com `ADMIN_EMAIL` e a senha correspondente ao hash, e aprove a solicitação.
-4. Entre novamente como turma com o e-mail institucional e a senha cadastrados; a área da turma será exibida.
+2. Se ainda não houver opções de turma, entre na **Área administrativa**, abra **Adicionar turmas** e cadastre os nomes que deseja disponibilizar (por exemplo, 1º, 2º e 3º Informática). Para adicionar várias de uma vez, informe um nome por linha.
+3. Na solicitação, escolha uma das turmas cadastradas. Tente entrar antes da aprovação: o sistema não permitirá o acesso à área da turma.
+4. Na administração, aprove a solicitação.
+5. Entre novamente como turma com o e-mail institucional e a senha cadastrados; a área da turma será exibida.
+
+Na tela **Adicionar turmas**, a administração também pode editar ou excluir opções. Renomear uma turma atualiza as solicitações e contas vinculadas. Excluir uma turma remove junto todas as solicitações e contas associadas, inclusive acessos aprovados.
 
 Para executar os testes automatizados:
 

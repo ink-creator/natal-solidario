@@ -28,8 +28,9 @@
         .muted { color: #64736b; line-height: 1.6; }
         .field { margin-top: 1.1rem; }
         label { display: block; margin-bottom: .4rem; font-size: .92rem; font-weight: 650; }
-        input { width: 100%; min-height: 2.8rem; padding: .65rem .75rem; border: 1px solid #cad5cd; border-radius: .45rem; color: inherit; font: inherit; }
-        input:focus { outline: 3px solid #23735426; border-color: #237354; }
+        input, select, textarea { width: 100%; min-height: 2.8rem; padding: .65rem .75rem; border: 1px solid #cad5cd; border-radius: .45rem; color: inherit; font: inherit; background: white; }
+        textarea { resize: vertical; }
+        input:focus, select:focus, textarea:focus { outline: 3px solid #23735426; border-color: #237354; }
         .form-actions { margin-top: 1.4rem; }
         .form-actions .button { width: 100%; }
         .form-foot { margin: 1rem 0 0; text-align: center; font-size: .92rem; }
@@ -43,6 +44,13 @@
         .home-footer { padding: 1rem; text-align: center; font-size: .9rem; }
         .page-footer { padding: 1.5rem; text-align: center; color: #718078; font-size: .85rem; }
         .inline-form { display: inline; }
+        .class-list { margin: 1rem 0 0; padding: 0; list-style: none; }
+        .class-list-item { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .75rem 0; border-top: 1px solid #e4eae4; }
+        .class-actions { display: flex; align-items: center; gap: .5rem; }
+        .class-actions .button { min-height: 2.3rem; padding: .45rem .7rem; font-size: .88rem; }
+        .class-actions form { display: inline; }
+        .button-danger { border-color: #b83c32; background: #b83c32; }
+        .button-danger:hover { background: #972e26; }
         @media (max-width: 600px) { main { padding: 2rem 0; } .hero { margin-top: 2rem; } .topbar { padding: 1rem; } th, td { padding: .75rem .5rem; } }
     </style>
 </head>

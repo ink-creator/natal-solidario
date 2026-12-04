@@ -13,6 +13,7 @@
     <section class="card" style="width: 100%; max-width: none">
         <h2>Solicitações pendentes</h2>
         <p class="muted">Revise e aprove o acesso das turmas.</p>
+        <p><a class="button button-light" href="{{ route('admin.classes') }}">Adicionar turmas</a></p>
         @if ($requests->isEmpty())
             <p class="notice">Não há solicitações pendentes.</p>
         @else

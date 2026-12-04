@@ -26,5 +26,10 @@ Route::post('/admin/entrar', [AdminController::class, 'login'])
 Route::middleware('admin.auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/solicitacoes', [AdminController::class, 'requests'])->name('requests');
     Route::post('/solicitacoes/{classAccess}/aprovar', [AdminController::class, 'approve'])->name('requests.approve');
+    Route::get('/turmas', [AdminController::class, 'classes'])->name('classes');
+    Route::post('/turmas', [AdminController::class, 'storeClass'])->name('classes.store');
+    Route::get('/turmas/{classOption}/editar', [AdminController::class, 'editClass'])->name('classes.edit');
+    Route::put('/turmas/{classOption}', [AdminController::class, 'updateClass'])->name('classes.update');
+    Route::delete('/turmas/{classOption}', [AdminController::class, 'deleteClass'])->name('classes.destroy');
     Route::post('/sair', [AdminController::class, 'logout'])->name('logout');
 });

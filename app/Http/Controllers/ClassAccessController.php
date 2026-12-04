@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ClassAccess;
+use App\Models\ClassOption;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -13,7 +14,9 @@ class ClassAccessController extends Controller
 {
     public function create(): View
     {
-        return view('classes.register');
+        $classes = ClassOption::orderBy('name')->get();
+
+        return view('classes.register', compact('classes'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -27,7 +30,13 @@ class ClassAccessController extends Controller
         }
 
         $validated = $request->validate([
-            'class_name' => ['required', 'string', 'max:255', Rule::unique('class_accesses', 'class_name')],
+            'class_name' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::exists('class_options', 'name'),
+                Rule::unique('class_accesses', 'class_name'),
+            ],
             'institutional_email' => ['required', 'string', 'email', 'max:255', Rule::unique('class_accesses', 'institutional_email')],
             'password' => ['required', 'string', 'min:8'],
         ]);
