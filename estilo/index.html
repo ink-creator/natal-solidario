@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f3">
+    <title>Natal Solidário | Demonstração visual</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #18332b;
+            background: #f5f7f3;
+            font-synthesis: none;
+        }
+
+        * { box-sizing: border-box; }
+        body { min-width: 320px; min-height: 100vh; margin: 0; }
+        button, input, select, textarea { font: inherit; }
+        button { cursor: pointer; }
+        a { color: #237354; }
+        .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1rem, 5vw, 4rem); background: #fff; border-bottom: 1px solid #e4eae4; }
+        .brand { color: #18332b; font-size: 1.05rem; font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
+        .nav { display: flex; flex-wrap: wrap; gap: .4rem; }
+        .nav button { padding: .5rem .7rem; border: 0; border-radius: .45rem; background: transparent; color: #52635a; font-size: .88rem; }
+        .nav button:hover, .nav button[aria-current="page"] { background: #e8f4eb; color: #195c42; }
+        .demo-note { display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .65rem 1rem; background: #edf5ef; color: #355847; font-size: .85rem; text-align: center; }
+        .demo-note strong { color: #195c42; }
+        main { width: min(100% - 2rem, 68rem); margin: 0 auto; padding: 2rem 0 4rem; }
+        .view { display: none; }
+        .view.active { display: block; }
+        .hero { max-width: 47rem; margin: clamp(2rem, 8vw, 5rem) auto 3rem; text-align: center; }
+        .eyebrow { margin: 0 0 .6rem; color: #237354; font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+        h1, h2, h3, p { margin-top: 0; }
+        h1 { margin-bottom: 1rem; font-size: clamp(2.5rem, 8vw, 4.7rem); line-height: 1.02; letter-spacing: -.065em; }
+        h2 { margin-bottom: .45rem; font-size: clamp(1.35rem, 3vw, 1.8rem); letter-spacing: -.04em; }
+        h3 { margin-bottom: .4rem; font-size: 1.05rem; }
+        .lead { max-width: 40rem; margin: 0 auto; color: #5b6b63; font-size: 1.12rem; line-height: 1.7; }
+        .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 1.6rem; }
+        .button { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; padding: .65rem 1rem; border: 1px solid #237354; border-radius: .55rem; background: #237354; color: #fff; font-weight: 700; text-decoration: none; }
+        .button:hover { background: #195c42; }
+        .button-light { background: #fff; color: #237354; }
+        .button-light:hover { background: #edf5ef; }
+        .button-danger { border-color: #b83c32; background: #b83c32; }
+        .button-danger:hover { background: #972e26; }
+        .button-small { min-height: 2.2rem; padding: .4rem .65rem; font-size: .86rem; }
+        .card { margin: 1rem 0; padding: clamp(1.15rem, 3vw, 1.8rem); border: 1px solid #e4eae4; border-radius: .9rem; background: #fff; box-shadow: 0 .7rem 2rem #193b2b08; }
+        .card p:last-child { margin-bottom: 0; }
+        .muted { color: #64736b; line-height: 1.6; }
+        .page-heading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin: .5rem 0 1.5rem; }
+        .page-heading p { max-width: 42rem; margin-bottom: 0; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+        .stat { padding: 1.2rem; border: 1px solid #e4eae4; border-radius: .75rem; background: #fff; }
+        .stat strong { display: block; margin-top: .25rem; font-size: 1.7rem; letter-spacing: -.04em; }
+        .field { margin-top: 1rem; }
+        label { display: block; margin-bottom: .38rem; font-size: .91rem; font-weight: 700; }
+        input, select, textarea { width: 100%; min-height: 2.75rem; padding: .6rem .7rem; border: 1px solid #cad5cd; border-radius: .45rem; background: #fff; color: #18332b; }
+        textarea { resize: vertical; }
+        input:focus, select:focus, textarea:focus { outline: 3px solid #23735426; border-color: #237354; }
+        .form-actions { margin-top: 1.25rem; }
+        .form-actions .button { width: 100%; }
+        .form-foot { margin: 1rem 0 0; text-align: center; font-size: .9rem; }
+        .notice { margin: 1rem 0; padding: .8rem 1rem; border-radius: .5rem; background: #e8f4eb; color: #205a3d; line-height: 1.5; }
+        .notice.demo { background: #fff8df; color: #705718; }
+        .table-wrap { overflow-x: auto; margin-top: 1rem; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: .8rem .7rem; border-bottom: 1px solid #e4eae4; vertical-align: middle; }
+        th { color: #64736b; font-size: .8rem; }
+        .subtopic { padding-left: 1.8rem; color: #53665b; }
+        .basket-row { background: #f5f7f3; }
+        .badge { display: inline-flex; align-items: center; padding: .28rem .55rem; border-radius: 999px; background: #fff2d6; color: #765814; font-size: .78rem; font-weight: 750; white-space: nowrap; }
+        .badge.approved { background: #e8f4eb; color: #205a3d; }
+        .row-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+        .subtopic-list { display: grid; gap: .75rem; }
+        .subtopic-editor { padding: 1rem; border: 1px solid #dce5de; border-radius: .65rem; background: #fbfcfa; }
+        .subtopic-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .65rem; }
+        .subtopic-fields .field { margin-top: .6rem; }
+        .remove-row { margin-top: .8rem; padding: .35rem 0; border: 0; background: transparent; color: #a3312c; font-weight: 700; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+        .step-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .8rem; margin-top: 2rem; text-align: left; }
+        .step { padding: 1rem; border: 1px solid #e4eae4; border-radius: .7rem; background: #fff; color: #53665b; }
+        .step b { display: block; margin-bottom: .25rem; color: #18332b; }
+        .empty { padding: 1rem; border: 1px dashed #cad5cd; border-radius: .6rem; color: #64736b; }
+        .toast { position: fixed; right: 1rem; bottom: 1rem; z-index: 5; max-width: min(28rem, calc(100vw - 2rem)); padding: .9rem 1rem; border-radius: .65rem; background: #18332b; color: white; box-shadow: 0 .6rem 2rem #0002; }
+        .toast[hidden] { display: none; }
+        footer { padding: 1.2rem; color: #718078; font-size: .85rem; text-align: center; }
+        @media (max-width: 700px) {
+            .topbar { align-items: flex-start; }
+            .nav { width: 100%; }
+            .nav button { padding: .45rem .55rem; }
+            th, td { padding: .7rem .5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#inicio" data-page="inicio">Natal Solidário</a>
+        <nav class="nav" aria-label="Páginas demonstrativas">
+            <button type="button" data-page="inicio" aria-current="page">Início</button>
+            <button type="button" data-page="solicitar">Solicitar acesso</button>
+            <button type="button" data-page="entrar">Login da turma</button>
+            <button type="button" data-page="solicitacoes">Aprovações</button>
+            <button type="button" data-page="turmas">Turmas</button>
+            <button type="button" data-page="metas">Metas</button>
+            <button type="button" data-page="painel-turma">Área da turma</button>
+        </nav>
+    </header>
+
+    <aside class="demo-note">
+        <strong>Protótipo visual</strong>
+        <span>Os dados e ações são apenas demonstrativos: nada é enviado ou salvo.</span>
+    </aside>
+
+    <main>
+        <section class="view active" id="inicio" aria-labelledby="inicio-titulo">
+            <div class="hero">
+                <p class="eyebrow">Juntos fazemos a diferença</p>
+                <h1 id="inicio-titulo">Natal Solidário</h1>
+                <p class="lead">Um espaço para organizar a participação das turmas e acompanhar, com transparência, a arrecadação de itens para montar cestas solidárias.</p>
+                <div class="actions">
+                    <button class="button" type="button" data-page="entrar">Acessar como turma</button>
+                    <button class="button button-light" type="button" data-page="solicitar">Solicitar acesso</button>
+                    <button class="button button-light" type="button" data-page="solicitacoes">Área administrativa</button>
+                </div>
+                <div class="step-list" aria-label="Etapas do sistema">
+                    <div class="step"><b>1. A turma solicita</b>Escolhe sua turma e envia os dados institucionais.</div>
+                    <div class="step"><b>2. A administração aprova</b>O acesso fica pendente até a aprovação.</div>
+                    <div class="step"><b>3. A turma acompanha</b>Registra seus itens e vê a equivalência em cestas.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="view" id="solicitar" aria-labelledby="solicitar-titulo">
+            <div class="card" style="max-width: 35rem; margin: 2rem auto">
+                <p class="eyebrow">Acesso de turma</p>
+                <h2 id="solicitar-titulo">Solicitar acesso</h2>
+                <p class="muted">Após o envio, a solicitação fica pendente até ser aprovada pela administração.</p>
+                <form data-demo-form>
+                    <div class="field">
+                        <label for="solicitar-turma">Nome da turma</label>
+                        <select id="solicitar-turma" required>
+                            <option value="">Selecione sua turma</option>
+                            <option>1º Informática</option>
+                            <option>2º Informática</option>
+                            <option>3º Informática</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="solicitar-email">E-mail institucional</label>
+                        <input id="solicitar-email" type="email" placeholder="turma@escola.edu.br" required>
+                    </div>
+                    <div class="field">
+                        <label for="solicitar-senha">Senha</label>
+                        <input id="solicitar-senha" type="password" placeholder="Mínimo de 8 caracteres" minlength="8" required>
+                    </div>
+                    <div class="form-actions"><button class="button" type="submit">Enviar solicitação demonstrativa</button></div>
+                </form>
+                <p class="form-foot">Já tem acesso? <a href="#entrar" data-page="entrar">Entrar como turma</a></p>
+            </div>
+        </section>
+
+        <section class="view" id="entrar" aria-labelledby="entrar-titulo">
+            <div class="card" style="max-width: 35rem; margin: 2rem auto">
+                <p class="eyebrow">Acesso aprovado</p>
+                <h2 id="entrar-titulo">Acessar como turma</h2>
+                <p class="muted">Use o e-mail institucional e a senha cadastrados pela turma.</p>
+                <form data-demo-form>
+                    <div class="field">
+                        <label for="login-email">E-mail institucional</label>
+                        <input id="login-email" type="email" placeholder="turma@escola.edu.br" required>
+                    </div>
+                    <div class="field">
+                        <label for="login-senha">Senha</label>
+                        <input id="login-senha" type="password" placeholder="Sua senha" required>
+                    </div>
+                    <div class="form-actions"><button class="button" type="submit">Entrar (demonstração)</button></div>
+                </form>
+                <p class="form-foot">Ainda não solicitou acesso? <a href="#solicitar" data-page="solicitar">Solicite para sua turma</a></p>
+            </div>
+        </section>
+
+        <section class="view" id="solicitacoes" aria-labelledby="solicitacoes-titulo">
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">Administração · Demonstração sem autenticação</p>
+                    <h2 id="solicitacoes-titulo">Solicitações pendentes</h2>
+                    <p class="muted">Revise os pedidos de acesso e aprove as turmas.</p>
+                </div>
+                <div class="row-actions">
+                    <button class="button button-light" type="button" data-page="turmas">Adicionar turmas</button>
+                    <button class="button button-light" type="button" data-page="metas">Metas</button>
+                </div>
+            </div>
+            <div class="grid">
+                <div class="stat"><span class="muted">Pendentes</span><strong id="pending-count">2</strong></div>
+                <div class="stat"><span class="muted">Aprovadas hoje</span><strong id="approved-count">1</strong></div>
+            </div>
+            <div class="card">
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Turma</th><th>E-mail institucional</th><th>Solicitada em</th><th>Status / ação</th></tr></thead>
+                        <tbody id="requests-list">
+                            <tr>
+                                <td>1º Informática</td>
+                                <td>info1@escola.edu.br</td>
+                                <td>04/12/2026 · 09:20</td>
+                                <td><span class="row-actions"><span class="badge">Pendente</span><button class="button button-small" type="button" data-approve>Aprovar</button></span></td>
+                            </tr>
+                            <tr>
+                                <td>2º Informática</td>
+                                <td>info2@escola.edu.br</td>
+                                <td>04/12/2026 · 10:05</td>
+                                <td><span class="row-actions"><span class="badge">Pendente</span><button class="button button-small" type="button" data-approve>Aprovar</button></span></td>
+                            </tr>
+                            <tr>
+                                <td>3º Informática</td>
+                                <td>info3@escola.edu.br</td>
+                                <td>03/12/2026 · 15:40</td>
+                                <td><span class="badge approved">Aprovada</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="view" id="turmas" aria-labelledby="turmas-titulo">
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">Administração · Demonstração sem autenticação</p>
+                    <h2 id="turmas-titulo">Adicionar turmas</h2>
+                    <p class="muted">Cadastre os nomes que as turmas poderão escolher ao solicitar acesso. As alterações existem apenas nesta demonstração.</p>
+                </div>
+                <button class="button button-light" type="button" data-page="solicitacoes">Voltar às solicitações</button>
+            </div>
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr))">
+                <div class="card">
+                    <h3>Adicionar várias turmas</h3>
+                    <form id="class-form">
+                        <div class="field">
+                            <label for="class-names">Um nome por linha</label>
+                            <textarea id="class-names" rows="4" placeholder="1º Informática A&#10;2º Informática B" required></textarea>
+                        </div>
+                        <div class="form-actions"><button class="button" type="submit">Adicionar turma</button></div>
+                    </form>
+                    <p class="muted" style="margin-top: .8rem">Demonstração simples: digite um nome e adicione à lista.</p>
+                </div>
+                <div class="card">
+                    <h3>Turmas disponíveis</h3>
+                    <ul id="class-list" style="padding-left: 1.2rem; line-height: 2">
+                        <li>1º Informática <button class="remove-row" type="button" data-edit-class>Editar</button> <button class="remove-row" type="button" data-remove-class>Remover</button></li>
+                        <li>2º Informática <button class="remove-row" type="button" data-edit-class>Editar</button> <button class="remove-row" type="button" data-remove-class>Remover</button></li>
+                        <li>3º Informática <button class="remove-row" type="button" data-edit-class>Editar</button> <button class="remove-row" type="button" data-remove-class>Remover</button></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="view" id="metas" aria-labelledby="metas-titulo">
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">Administração · Demonstração sem autenticação</p>
+                    <h2 id="metas-titulo">Metas de arrecadação</h2>
+                    <p class="muted">Crie um tópico e seus subtópicos juntos. Os valores abaixo são exemplos demonstrativos, não metas cadastradas no sistema.</p>
+                </div>
+            </div>
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr))">
+                <div class="card">
+                    <h3>Exemplo de composição de cesta</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Tópico / subtópico</th><th>Quantidade</th></tr></thead>
+                            <tbody>
+                                <tr class="basket-row"><td><strong>Cesta básica</strong></td><td>Meta: 10 cestas</td></tr>
+                                <tr><td class="subtopic">Arroz</td><td>3 kg / cesta</td></tr>
+                                <tr><td class="subtopic">Macarrão</td><td>1 kg / cesta</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Criar tópico e subtópicos</h3>
+                    <form id="goal-form">
+                        <div class="field"><label for="goal-name">Nome do tópico</label><input id="goal-name" value="Cesta básica" required></div>
+                        <div class="subtopic-fields">
+                            <div class="field"><label for="goal-quantity">Quantidade-alvo</label><input id="goal-quantity" type="number" min="0.001" step="0.001" value="10" required></div>
+                            <div class="field"><label for="goal-unit">Unidade do tópico</label><input id="goal-unit" value="cestas" required></div>
+                        </div>
+                        <div class="subtopic-list" id="subtopic-list">
+                            <div class="subtopic-editor">
+                                <div class="subtopic-fields">
+                                    <div class="field"><label>Nome do subtópico</label><input value="Arroz" required></div>
+                                    <div class="field"><label>Quantidade por cesta</label><input type="number" min="0.001" step="0.001" value="3" required></div>
+                                    <div class="field"><label>Unidade</label><input value="kg" required></div>
+                                </div>
+                                <button class="remove-row" type="button" data-remove-subtopic>Remover subtópico</button>
+                            </div>
+                            <div class="subtopic-editor">
+                                <div class="subtopic-fields">
+                                    <div class="field"><label>Nome do subtópico</label><input value="Macarrão" required></div>
+                                    <div class="field"><label>Quantidade por cesta</label><input type="number" min="0.001" step="0.001" value="1" required></div>
+                                    <div class="field"><label>Unidade</label><input value="kg" required></div>
+                                </div>
+                                <button class="remove-row" type="button" data-remove-subtopic>Remover subtópico</button>
+                            </div>
+                        </div>
+                        <div class="actions" style="justify-content: flex-start">
+                            <button class="button button-light" id="add-subtopic" type="button">+ Adicionar subtópico</button>
+                            <button class="button" type="submit">Salvar demonstração</button>
+                        </div>
+                    </form>
+                    <template id="subtopic-template">
+                        <div class="subtopic-editor">
+                            <div class="subtopic-fields">
+                                <div class="field"><label>Nome do subtópico</label><input placeholder="Ex.: Feijão" required></div>
+                                <div class="field"><label>Quantidade por cesta</label><input type="number" min="0.001" step="0.001" placeholder="1" required></div>
+                                <div class="field"><label>Unidade</label><input placeholder="kg" required></div>
+                            </div>
+                            <button class="remove-row" type="button" data-remove-subtopic>Remover subtópico</button>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <section class="view" id="painel-turma" aria-labelledby="painel-turma-titulo">
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">Turma aprovada · Demonstração sem login</p>
+                    <h2 id="painel-turma-titulo">Olá, 1º Informática!</h2>
+                    <p class="muted">Informe o que sua turma já tem. A equivalência de cada item é calculada em relação à composição da cesta.</p>
+                </div>
+                <span class="badge approved">Acesso aprovado</span>
+            </div>
+            <div class="card">
+                <h3>Metas de arrecadação</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Meta / item</th><th>Quantidade por cesta</th><th>Quantidade da turma</th><th>Equivalência</th></tr></thead>
+                        <tbody>
+                            <tr class="basket-row"><td><strong>Cesta básica</strong></td><td>Composição por subtópicos</td><td>Calculado pelos itens</td><td><strong id="basket-total">0 cestas completas</strong><br><small id="basket-remainder">0 cestas equivalentes</small></td></tr>
+                            <tr>
+                                <td class="subtopic">Arroz</td>
+                                <td>3 kg / cesta</td>
+                                <td><label class="sr-only" for="rice-amount">Quantidade de arroz</label><input id="rice-amount" type="number" min="0" step="0.1" value="10" aria-label="Quantidade de arroz em kg"></td>
+                                <td id="rice-equivalent">3,33 cestas pelo item</td>
+                            </tr>
+                            <tr>
+                                <td class="subtopic">Macarrão</td>
+                                <td>1 kg / cesta</td>
+                                <td><label class="sr-only" for="pasta-amount">Quantidade de macarrão</label><input id="pasta-amount" type="number" min="0" step="0.1" value="2" aria-label="Quantidade de macarrão em kg"></td>
+                                <td id="pasta-equivalent">2,00 cestas pelo item</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="notice demo">Exemplo: 10 kg de arroz correspondem a 3,33 cestas por esse item. O total possível é limitado pelo item com menor equivalência.</div>
+                <button class="button" type="button" data-toast="Demonstração: as quantidades não foram salvas.">Salvar quantidades (demonstração)</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>Natal Solidário · Protótipo visual local</footer>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script>
+        const views = document.querySelectorAll(".view");
+        const pageButtons = document.querySelectorAll("[data-page]");
+        const navButtons = document.querySelectorAll(".nav [data-page]");
+        const toast = document.getElementById("toast");
+        let toastTimer;
+
+        function showPage(pageId) {
+            const target = document.getElementById(pageId);
+            if (!target) return;
+            views.forEach((view) => view.classList.toggle("active", view === target));
+            navButtons.forEach((button) => {
+                if (button.dataset.page === pageId) button.setAttribute("aria-current", "page");
+                else button.removeAttribute("aria-current");
+            });
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.hidden = false;
+            window.clearTimeout(toastTimer);
+            toastTimer = window.setTimeout(() => { toast.hidden = true; }, 3500);
+        }
+
+        pageButtons.forEach((button) => {
+            button.addEventListener("click", (event) => {
+                event.preventDefault();
+                showPage(button.dataset.page);
+            });
+        });
+
+        document.querySelectorAll("[data-demo-form]").forEach((form) => {
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+                showToast("Demonstração: o formulário não foi enviado e nenhum dado foi salvo.");
+                form.reset();
+            });
+        });
+
+        document.querySelectorAll("[data-approve]").forEach((button) => {
+            button.addEventListener("click", () => {
+                const cell = button.closest("td");
+                cell.innerHTML = '<span class="badge approved">Aprovada (simulação)</span>';
+                document.getElementById("pending-count").textContent = String(Math.max(0, Number(document.getElementById("pending-count").textContent) - 1));
+                document.getElementById("approved-count").textContent = String(Number(document.getElementById("approved-count").textContent) + 1);
+                showToast("Aprovação simulada. Nenhuma alteração foi salva.");
+            });
+        });
+
+        document.getElementById("class-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            const input = document.getElementById("class-names");
+            const names = input.value.split(/\r?\n/).map((name) => name.trim()).filter(Boolean);
+            if (names.length === 0) return;
+            const list = document.getElementById("class-list");
+            names.forEach((name) => {
+                const item = document.createElement("li");
+                item.append(document.createTextNode(name + " "));
+                const edit = document.createElement("button");
+                edit.type = "button";
+                edit.className = "remove-row";
+                edit.dataset.editClass = "";
+                edit.textContent = "Editar";
+                item.append(edit, document.createTextNode(" "));
+                const remove = document.createElement("button");
+                remove.type = "button";
+                remove.className = "remove-row";
+                remove.dataset.removeClass = "";
+                remove.textContent = "Remover";
+                item.append(remove);
+                list.append(item);
+            });
+            input.value = "";
+            showToast(names.length + " turma(s) adicionada(s) somente nesta demonstração.");
+        });
+
+        document.getElementById("class-list").addEventListener("click", (event) => {
+            const editButton = event.target.closest("[data-edit-class]");
+            if (editButton) {
+                const item = editButton.closest("li");
+                const currentName = item.firstChild.textContent.trim();
+                const updatedName = window.prompt("Editar nome da turma:", currentName);
+                if (updatedName && updatedName.trim()) {
+                    item.firstChild.textContent = updatedName.trim() + " ";
+                    showToast("Nome editado somente nesta demonstração.");
+                }
+                return;
+            }
+            const removeButton = event.target.closest("[data-remove-class]");
+            if (removeButton) {
+                removeButton.closest("li").remove();
+                showToast("Turma removida somente desta demonstração.");
+            }
+        });
+
+        document.getElementById("add-subtopic").addEventListener("click", () => {
+            const template = document.getElementById("subtopic-template");
+            document.getElementById("subtopic-list").append(template.content.cloneNode(true));
+        });
+
+        document.getElementById("subtopic-list").addEventListener("click", (event) => {
+            const removeButton = event.target.closest("[data-remove-subtopic]");
+            if (removeButton) removeButton.closest(".subtopic-editor").remove();
+        });
+
+        document.getElementById("goal-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            showToast("Tópico e subtópicos demonstrados; nada foi gravado.");
+        });
+
+        document.querySelectorAll("[data-toast]").forEach((button) => {
+            button.addEventListener("click", () => showToast(button.dataset.toast));
+        });
+
+        function updateBasket() {
+            const rice = Math.max(0, Number(document.getElementById("rice-amount").value) || 0);
+            const pasta = Math.max(0, Number(document.getElementById("pasta-amount").value) || 0);
+            const riceEquivalent = rice / 3;
+            const pastaEquivalent = pasta;
+            const total = Math.min(riceEquivalent, pastaEquivalent);
+            document.getElementById("rice-equivalent").textContent = riceEquivalent.toFixed(2).replace(".", ",") + " cestas pelo item";
+            document.getElementById("pasta-equivalent").textContent = pastaEquivalent.toFixed(2).replace(".", ",") + " cestas pelo item";
+            document.getElementById("basket-total").textContent = Math.floor(total) + " cestas completas";
+            document.getElementById("basket-remainder").textContent = total.toFixed(2).replace(".", ",") + " cestas equivalentes";
+        }
+
+        document.getElementById("rice-amount").addEventListener("input", updateBasket);
+        document.getElementById("pasta-amount").addEventListener("input", updateBasket);
+        updateBasket();
+    </script>
+</body>
+</html>

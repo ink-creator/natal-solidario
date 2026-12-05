@@ -44,7 +44,14 @@ php artisan config:clear
 
 ## Executar e testar
 
-Inicie a aplicação com `php artisan serve` e abra a URL indicada.
+Na primeira execução, instale as dependências de interface e inicie o Vite:
+
+```powershell
+npm install
+npm run dev
+```
+
+Em outro terminal, inicie o Laravel com `php artisan serve` e abra a URL indicada. Para gerar os arquivos de interface sem manter o Vite aberto, use `npm run build`.
 
 1. Na página inicial, escolha **Solicitar acesso**, informe turma, e-mail institucional e senha.
 2. Se ainda não houver opções de turma, entre na **Área administrativa**, abra **Adicionar turmas** e cadastre os nomes que deseja disponibilizar (por exemplo, 1º, 2º e 3º Informática). Para adicionar várias de uma vez, informe um nome por linha.

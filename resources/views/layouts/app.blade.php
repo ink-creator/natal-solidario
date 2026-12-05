@@ -1,92 +1,210 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf4e8">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Natal Solidário')</title>
-    <style>
-        :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #18332b; background: #f5f7f3; font-synthesis: none; }
-        * { box-sizing: border-box; }
-        body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
-        a { color: #237354; }
-        .topbar { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem clamp(1.25rem, 6vw, 5rem); background: #fff; border-bottom: 1px solid #e4eae4; }
-        .brand { color: #18332b; text-decoration: none; font-weight: 750; letter-spacing: -.03em; }
-        .topbar a:not(.brand) { text-decoration: none; font-size: .92rem; }
-        main { width: min(100% - 2rem, 68rem); margin: auto; padding: 4rem 0; flex: 1; }
-        .hero { max-width: 46rem; margin: 4rem auto 2rem; text-align: center; }
-        .eyebrow { color: #237354; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-        h1 { margin: .5rem 0 1rem; font-size: clamp(2.5rem, 7vw, 4.75rem); line-height: 1.05; letter-spacing: -.06em; }
-        h2 { margin: 0 0 .5rem; font-size: 1.7rem; letter-spacing: -.035em; }
-        .lead { max-width: 38rem; margin: 0 auto; color: #5b6b63; font-size: 1.15rem; line-height: 1.7; }
-        .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-        .button { display: inline-flex; justify-content: center; align-items: center; min-height: 2.8rem; padding: .7rem 1.1rem; border: 1px solid #237354; border-radius: .55rem; background: #237354; color: white; text-decoration: none; font: inherit; font-weight: 650; cursor: pointer; }
-        .button:hover { background: #195c42; }
-        .button-light { background: white; color: #237354; }
-        .button-light:hover { background: #edf5ef; }
-        .card { width: min(100%, 31rem); margin: 1rem auto; padding: clamp(1.25rem, 4vw, 2rem); background: white; border: 1px solid #e4eae4; border-radius: .9rem; box-shadow: 0 1rem 2.5rem #193b2b0b; }
-        .muted { color: #64736b; line-height: 1.6; }
-        .field { margin-top: 1.1rem; }
-        label { display: block; margin-bottom: .4rem; font-size: .92rem; font-weight: 650; }
-        input, select, textarea { width: 100%; min-height: 2.8rem; padding: .65rem .75rem; border: 1px solid #cad5cd; border-radius: .45rem; color: inherit; font: inherit; background: white; }
-        textarea { resize: vertical; }
-        input:focus, select:focus, textarea:focus { outline: 3px solid #23735426; border-color: #237354; }
-        .form-actions { margin-top: 1.4rem; }
-        .form-actions .button { width: 100%; }
-        .form-foot { margin: 1rem 0 0; text-align: center; font-size: .92rem; }
-        .notice { margin: 1rem 0; padding: .85rem 1rem; border-radius: .5rem; background: #e8f4eb; color: #205a3d; line-height: 1.5; }
-        .errors { margin: 1rem 0; padding: .85rem 1rem; border-radius: .5rem; background: #fff0ed; color: #8b3024; }
-        .errors ul { margin: .35rem 0 0; padding-left: 1.25rem; }
-        .table-wrap { overflow-x: auto; margin-top: 1.5rem; }
-        table { width: 100%; border-collapse: collapse; text-align: left; }
-        th, td { padding: .9rem .75rem; border-bottom: 1px solid #e4eae4; vertical-align: middle; }
-        th { color: #64736b; font-size: .82rem; }
-        .home-footer { padding: 1rem; text-align: center; font-size: .9rem; }
-        .page-footer { padding: 1.5rem; text-align: center; color: #718078; font-size: .85rem; }
-        .inline-form { display: inline; }
-        .class-list { margin: 1rem 0 0; padding: 0; list-style: none; }
-        .class-list-item { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .75rem 0; border-top: 1px solid #e4eae4; }
-        .subtopic-name { padding-left: 2rem; color: #53665b; }
-        .basket-row { background: #f5f7f3; }
-        .subtopics-editor { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e4eae4; }
-        .subtopic-fieldset { margin: 1rem 0; padding: 1rem; border: 1px solid #dce5de; border-radius: .6rem; }
-        .subtopic-fieldset legend { padding: 0 .4rem; font-weight: 650; }
-        .subtopic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .25rem 1rem; }
-        .class-actions { display: flex; align-items: center; gap: .5rem; }
-        .class-actions .button { min-height: 2.3rem; padding: .45rem .7rem; font-size: .88rem; }
-        .class-actions form { display: inline; }
-        .button-danger { border-color: #b83c32; background: #b83c32; }
-        .button-danger:hover { background: #972e26; }
-        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-        @media (max-width: 600px) { main { padding: 2rem 0; } .hero { margin-top: 2rem; } .topbar { padding: 1rem; } th, td { padding: .75rem .5rem; } }
-    </style>
+    @vite('resources/css/app.css')
 </head>
 <body>
-    <header class="topbar">
-        <a class="brand" href="{{ route('home') }}">Natal Solidário</a>
-        @hasSection('header-action')
-            @yield('header-action')
-        @endif
-    </header>
-    <main>
-        @if (session('success'))
-            <div class="notice" role="status">{{ session('success') }}</div>
-        @endif
-        @if (session('status'))
-            <div class="notice" role="status">{{ session('status') }}</div>
-        @endif
-        @if ($errors->any())
-            <div class="errors" role="alert">
-                <strong>Confira os dados informados:</strong>
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+    @php
+        $isWorkspace = request()->routeIs(
+            'admin.requests',
+            'admin.classes',
+            'admin.classes.edit',
+            'admin.goals.*',
+            'classes.home'
+        );
+    @endphp
+
+    @if ($isWorkspace)
+        <div class="workspace-layout">
+            <div class="workspace-container">
+                <header class="workspace-top">
+                    <div class="workspace-left">
+                        <a class="brand" href="{{ route('home') }}">
+                            <span class="brand-seal">JMF</span>
+                            <span class="brand-name">Natal Solidário</span>
+                        </a>
+                        @if (request()->routeIs('admin.*'))
+                            <nav class="admin-subnav" aria-label="Navegação administrativa">
+                                <a href="{{ route('admin.requests') }}" @class(['active' => request()->routeIs('admin.requests')])>Solicitações</a>
+                                <a href="{{ route('admin.classes') }}" @class(['active' => request()->routeIs('admin.classes', 'admin.classes.edit')])>Turmas</a>
+                                <a href="{{ route('admin.goals.index') }}" @class(['active' => request()->routeIs('admin.goals.*')])>Metas</a>
+                            </nav>
+                        @else
+                            <span class="workspace-label">Área da turma</span>
+                        @endif
+                    </div>
+                    @hasSection('header-action')
+                        @yield('header-action')
+                    @endif
+                </header>
+                <main class="workspace-content">
+    @else
+        <div class="split-layout">
+            <aside class="split-art" aria-label="Ilustração da campanha Natal Solidário">
+                <div class="art-top">
+                    <span class="art-stamp"><span class="art-stamp-dot" aria-hidden="true"></span>Pacajus · Ceará</span>
+                    <span class="art-year">Edição solidária</span>
+                </div>
+                <div class="art-canvas">
+                    @if (request()->routeIs('home'))
+                        @include('partials.tree-illustration')
+                    @else
+                        <svg class="art-svg" viewBox="0 0 320 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="160" cy="170" r="118" fill="#fffdf8" fill-opacity=".4"/>
+                            <path d="M160 24l6 19 19 6-19 6-6 19-6-19-19-6 19-6 6-19Z" fill="#c5943b"/>
+                            <path d="M160 68 247 180H73L160 68Z" fill="#fffdf8" stroke="#c5943b" stroke-width="2"/>
+                            <path d="M160 118 267 248H53l107-130Z" fill="#ead8b8" stroke="#c5943b" stroke-width="2"/>
+                            <path d="M160 174 288 314H32l128-140Z" fill="#dfc79e" stroke="#c5943b" stroke-width="2"/>
+                            <path d="M115 145c29 17 61 17 90 0M87 214c47 24 99 24 146 0M56 278c64 29 144 29 208 0" stroke="#8f1e24" stroke-linecap="round" stroke-width="4"/>
+                            <circle cx="139" cy="148" r="6" fill="#c5943b"/><circle cx="190" cy="201" r="7" fill="#8f1e24"/>
+                            <circle cx="126" cy="254" r="7" fill="#8f1e24"/><circle cx="211" cy="267" r="7" fill="#c5943b"/>
+                            <rect x="151" y="314" width="18" height="27" fill="#7d5236"/>
+                            <path d="M28 342h264" stroke="#8e6419" stroke-linecap="round" stroke-width="2"/>
+                            <g transform="translate(48 286)">
+                                <rect y="12" width="62" height="42" fill="#fffdf8" stroke="#c5943b" stroke-width="2"/>
+                                <rect x="25" y="12" width="12" height="42" fill="#8f1e24"/>
+                                <rect x="-4" y="5" width="70" height="12" fill="#f8edd6" stroke="#c5943b" stroke-width="2"/>
+                                <path d="M31 5C21-7 11 1 22 6h9Zm0 0c10-12 20-4 9 1h-9Z" fill="#c5943b"/>
+                            </g>
+                            <g transform="translate(210 299)">
+                                <rect y="10" width="58" height="37" fill="#8f1e24"/>
+                                <rect x="23" y="10" width="12" height="37" fill="#f2d79c"/>
+                                <rect x="-4" y="3" width="66" height="11" fill="#a8262d" stroke="#c5943b"/>
+                                <path d="M29 3C19-8 9 0 20 4h9Zm0 0c10-11 20-3 9 1h-9Z" fill="#f2d79c"/>
+                            </g>
+                        </svg>
+                    @endif
+                </div>
+                <div class="art-bottom">
+                    <strong>Uma corrente de cuidado</strong>
+                    <span>EEEP José Maria Falcão</span>
+                </div>
+            </aside>
+
+            <div class="split-main">
+                <svg class="right-bg-ornament" viewBox="0 0 560 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="455" cy="95" r="215" fill="#e7c278" fill-opacity=".12"/>
+                    <circle cx="455" cy="95" r="190" stroke="#c5943b" stroke-opacity=".22" stroke-dasharray="5 7"/>
+                    <circle cx="455" cy="95" r="142" stroke="#8f1e24" stroke-opacity=".14"/>
+                    <path d="M455-20v230M340 95h230M374 14l162 162M536 14 374 176" stroke="#c5943b" stroke-opacity=".16"/>
+                    <path d="m455 56 8 31 31 8-31 8-8 31-8-31-31-8 31-8 8-31Z" fill="#c5943b" fill-opacity=".22"/>
+                </svg>
+                <nav class="inline-nav" aria-label="Navegação principal">
+                    <a class="brand" href="{{ route('home') }}">
+                        <span class="brand-seal">JMF</span>
+                        <span class="brand-name">Natal Solidário</span>
+                    </a>
+                    <div class="nav-links">
+                        <a href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Início</a>
+                        <a href="{{ route('classes.login') }}" @if (request()->routeIs('classes.login')) aria-current="page" @endif>Área da turma</a>
+                        <a href="{{ route('classes.register') }}" @if (request()->routeIs('classes.register')) aria-current="page" @endif>Solicitar</a>
+                        <a class="nav-pill" href="{{ route('admin.login') }}" @if (request()->routeIs('admin.login')) aria-current="page" @endif>
+                            Administração
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                        </a>
+                    </div>
+                </nav>
+                <main class="split-views">
+    @endif
+                    @if (session('success'))
+                        <div class="notice" role="status">{{ session('success') }}</div>
+                    @endif
+                    @if (session('status'))
+                        <div class="notice" role="status">{{ session('status') }}</div>
+                    @endif
+                    @if ($errors->any())
+                        <div class="errors" role="alert">
+                            <strong>Confira os dados informados:</strong>
+                            <ul>
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+                    @yield('content')
+                </main>
+    @if ($isWorkspace)
+                <footer class="mini-footer">
+                    <strong>Natal Solidário</strong>
+                    <span>EEEP José Maria Falcão · Pacajus, Ceará</span>
+                </footer>
             </div>
-        @endif
-        @yield('content')
-    </main>
-    <footer class="page-footer">Natal Solidário</footer>
+        </div>
+    @else
+                <footer class="mini-footer">
+                    <strong>Natal Solidário</strong>
+                    <span>EEEP José Maria Falcão · Pacajus, Ceará</span>
+                </footer>
+            </div>
+        </div>
+    @endif
+
+    <div class="page-transition" id="page-transition" role="status" aria-live="polite" hidden>
+        <img src="{{ asset('images/carregamento-presente.svg') }}" alt="">
+    </div>
+    @if (request()->routeIs('home'))
+        <script>
+            (() => {
+                const tree = document.getElementById('hero-tree-svg');
+                if (!tree || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+                tree.classList.add('is-intro');
+                window.setTimeout(() => tree.classList.add('is-shine'), 2900);
+                window.setTimeout(() => tree.classList.add('is-docking'), 3300);
+            })();
+        </script>
+    @endif
+    <script>
+        (() => {
+            const pageTransition = document.getElementById('page-transition');
+            let navigationPending = false;
+
+            document.body.classList.add('page-ready');
+
+            const showTransition = () => {
+                pageTransition.hidden = false;
+            };
+
+            document.addEventListener('click', (event) => {
+                if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                if (!(event.target instanceof Element)) return;
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+
+                const destination = new URL(link.href, window.location.href);
+                if (destination.origin !== window.location.origin) return;
+                if (destination.pathname === window.location.pathname && destination.search === window.location.search) return;
+
+                event.preventDefault();
+                if (navigationPending) return;
+
+                navigationPending = true;
+                showTransition();
+                window.setTimeout(() => window.location.assign(destination.href), 120);
+            });
+
+            document.addEventListener('submit', (event) => {
+                const form = event.target;
+                if (event.defaultPrevented || !(form instanceof HTMLFormElement)) return;
+                if ((form.target && form.target !== '_self') || form.method.toLowerCase() === 'dialog') return;
+
+                const destination = new URL(form.action, window.location.href);
+                if (destination.origin === window.location.origin) showTransition();
+            });
+
+            window.addEventListener('pagehide', showTransition);
+            window.addEventListener('pageshow', () => {
+                pageTransition.hidden = true;
+                navigationPending = false;
+            });
+        })();
+    </script>
 </body>
 </html>

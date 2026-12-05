@@ -1,0 +1,153 @@
+<svg id="preloader-gift-svg" viewBox="0 0 240 240" width="240" height="240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carregando: presente caindo suavemente">
+  <style>
+    #preloader-gift-svg {
+      overflow: visible;
+    }
+
+    /* Queda contínua e suave em loop */
+    .gift-drop {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: giftFallSmooth 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    /* Micro-oscilação pendular da caixa durante a queda */
+    .gift-sway {
+      transform-box: fill-box;
+      transform-origin: 50% 25%;
+      animation: giftSwaySmooth 2.4s ease-in-out infinite;
+    }
+
+    /* Sombra no chão que expande e ganha opacidade conforme o presente se aproxima */
+    .gift-shadow {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: shadowPulseSmooth 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    /* Brilhos sutis ao redor */
+    .sparkle-a {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sparkleFloatA 2.4s ease-in-out infinite;
+    }
+    .sparkle-b {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sparkleFloatB 2.4s ease-in-out infinite;
+    }
+
+    @keyframes giftFallSmooth {
+      0% {
+        transform: translateY(-76px);
+        opacity: 0;
+      }
+      18% {
+        opacity: 1;
+      }
+      78% {
+        transform: translateY(14px);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(24px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes giftSwaySmooth {
+      0%   { transform: rotate(-4deg); }
+      35%  { transform: rotate(3.5deg); }
+      70%  { transform: rotate(-2.5deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes shadowPulseSmooth {
+      0% {
+        transform: scaleX(0.45) scaleY(0.6);
+        opacity: 0.12;
+      }
+      78% {
+        transform: scaleX(1.05) scaleY(1);
+        opacity: 0.45;
+      }
+      100% {
+        transform: scaleX(0.65) scaleY(0.75);
+        opacity: 0.15;
+      }
+    }
+
+    @keyframes sparkleFloatA {
+      0%, 100% { transform: translateY(0px) scale(0.8); opacity: 0.35; }
+      50%      { transform: translateY(-8px) scale(1.1); opacity: 0.95; }
+    }
+
+    @keyframes sparkleFloatB {
+      0%, 100% { transform: translateY(4px) scale(0.85); opacity: 0.3; }
+      50%      { transform: translateY(-6px) scale(1.05); opacity: 0.85; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gift-drop,
+      .gift-sway,
+      .gift-shadow,
+      .sparkle-a,
+      .sparkle-b {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="preloaderBoxGrad" x1="120" y1="96" x2="120" y2="166" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8F1E24" />
+      <stop offset="100%" stop-color="#681217" />
+    </linearGradient>
+    <linearGradient id="preloaderLidGrad" x1="120" y1="82" x2="120" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A8262D" />
+      <stop offset="100%" stop-color="#8F1E24" />
+    </linearGradient>
+    <radialGradient id="preloaderGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(120 120) scale(76)">
+      <stop offset="0%" stop-color="#F2D79C" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#FAF4E8" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Halo dourado sutil ao fundo -->
+  <circle cx="120" cy="120" r="76" fill="url(#preloaderGlow)" />
+
+  <!-- Linha de apoio e sombra no chão -->
+  <line x1="56" y1="186" x2="184" y2="186" stroke="#8E6419" stroke-width="1.5" stroke-linecap="round" opacity="0.55" />
+  <ellipse class="gift-shadow" cx="120" cy="187" rx="44" ry="5.5" fill="#8E6419" />
+
+  <!-- Estrelinhas / brilhos discretos -->
+  <path class="sparkle-a" d="M68 78L71 86L79 89L71 92L68 100L65 92L57 89L65 86L68 78Z" fill="#C5943B" />
+  <path class="sparkle-b" d="M174 94L176.5 100L183 102.5L176.5 105L174 111L171.5 105L165 102.5L171.5 100L174 94Z" fill="#8F1E24" opacity="0.7" />
+  <circle class="sparkle-a" cx="164" cy="64" r="2.5" fill="#C5943B" />
+
+  <!-- Presente caindo -->
+  <g class="gift-drop">
+    <g class="gift-sway">
+      <!-- Laço superior -->
+      <path d="M120 83C108 67 92 75 104 83H120Z" fill="#C5943B" stroke="#8E6419" stroke-width="1" stroke-linejoin="round" />
+      <path d="M120 83C132 67 148 75 136 83H120Z" fill="#C5943B" stroke="#8E6419" stroke-width="1" stroke-linejoin="round" />
+      <rect x="115" y="79" width="10" height="7" rx="1" fill="#F2D79C" stroke="#8E6419" stroke-width="1" />
+
+      <!-- Tampa -->
+      <rect x="81" y="83" width="78" height="16" rx="1.5" fill="url(#preloaderLidGrad)" stroke="#C5943B" stroke-width="1.3" />
+      <rect x="112" y="83" width="16" height="16" fill="#F2D79C" />
+
+      <!-- Corpo da caixa -->
+      <rect x="86" y="99" width="68" height="58" rx="1.5" fill="url(#preloaderBoxGrad)" stroke="#C5943B" stroke-width="1.3" />
+
+      <!-- Fita vertical e horizontal -->
+      <rect x="112" y="99" width="16" height="58" fill="#F2D79C" />
+      <rect x="86" y="121" width="68" height="10" fill="#FFFDF8" opacity="0.92" />
+
+      <!-- Detalhe de borda interna -->
+      <rect x="89" y="102" width="62" height="52" stroke="rgba(242, 215, 156, 0.28)" stroke-width="1" />
+    </g>
+  </g>
+</svg>
