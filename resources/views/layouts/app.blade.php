@@ -3,12 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#faf4e8">
+    <meta name="theme-color" content="#fbf8f1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Natal Solidário')</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite('resources/css/app.css')
 </head>
-<body>
+<body @class(['home-page' => request()->routeIs('home')])>
     @php
         $isWorkspace = request()->routeIs(
             'admin.requests',
@@ -87,13 +90,50 @@
             </aside>
 
             <div class="split-main">
-                <svg class="right-bg-ornament" viewBox="0 0 560 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <circle cx="455" cy="95" r="215" fill="#e7c278" fill-opacity=".12"/>
-                    <circle cx="455" cy="95" r="190" stroke="#c5943b" stroke-opacity=".22" stroke-dasharray="5 7"/>
-                    <circle cx="455" cy="95" r="142" stroke="#8f1e24" stroke-opacity=".14"/>
-                    <path d="M455-20v230M340 95h230M374 14l162 162M536 14 374 176" stroke="#c5943b" stroke-opacity=".16"/>
-                    <path d="m455 56 8 31 31 8-31 8-8 31-8-31-31-8 31-8 8-31Z" fill="#c5943b" fill-opacity=".22"/>
-                </svg>
+                @if (request()->routeIs('home'))
+                    <div class="home-ornaments" aria-hidden="true">
+                        <svg class="right-bg-ornament" viewBox="0 0 560 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="455" cy="95" r="215" fill="#e7c278" fill-opacity=".12"/>
+                            <circle cx="455" cy="95" r="190" stroke="#c5943b" stroke-opacity=".22" stroke-dasharray="5 7"/>
+                            <circle cx="455" cy="95" r="142" stroke="#8f1e24" stroke-opacity=".14"/>
+                            <path d="M455-20v230M340 95h230M374 14l162 162M536 14 374 176" stroke="#c5943b" stroke-opacity=".16"/>
+                            <path d="m455 56 8 31 31 8-31 8-8 31-8-31-31-8 31-8 8-31Z" fill="#c5943b" fill-opacity=".22"/>
+                        </svg>
+                        <svg class="home-mandala home-mandala-one" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g transform="translate(100 100)" stroke="currentColor" stroke-width=".8">
+                                <circle r="82"/><circle r="61"/><circle r="39"/><circle r="17"/>
+                                <path d="M0-88Q17-62 0-39Q-17-62 0-88ZM0-66Q10-48 0-30Q-10-48 0-66Z"/>
+                                <path d="M0-88Q17-62 0-39Q-17-62 0-88ZM0-66Q10-48 0-30Q-10-48 0-66Z" transform="rotate(30)"/>
+                                <path d="M0-88Q17-62 0-39Q-17-62 0-88ZM0-66Q10-48 0-30Q-10-48 0-66Z" transform="rotate(60)"/>
+                                <path d="M0-88Q17-62 0-39Q-17-62 0-88ZM0-66Q10-48 0-30Q-10-48 0-66Z" transform="rotate(90)"/>
+                                <path d="M0-88Q17-62 0-39Q-17-62 0-88ZM0-66Q10-48 0-30Q-10-48 0-66Z" transform="rotate(120)"/>
+                                <path d="M0-88Q17-62 0-39Q-17-62 0-88ZM0-66Q10-48 0-30Q-10-48 0-66Z" transform="rotate(150)"/>
+                            </g>
+                        </svg>
+                        <svg class="home-mandala home-mandala-two" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g transform="translate(100 100)" stroke="currentColor" stroke-width=".8">
+                                <circle r="84"/><circle r="64"/><circle r="42"/>
+                                <path d="M0-86Q15-61 0-42Q-15-61 0-86ZM0-64Q9-47 0-31Q-9-47 0-64Z"/>
+                                <path d="M0-86Q15-61 0-42Q-15-61 0-86ZM0-64Q9-47 0-31Q-9-47 0-64Z" transform="rotate(30)"/>
+                                <path d="M0-86Q15-61 0-42Q-15-61 0-86ZM0-64Q9-47 0-31Q-9-47 0-64Z" transform="rotate(60)"/>
+                                <path d="M0-86Q15-61 0-42Q-15-61 0-86ZM0-64Q9-47 0-31Q-9-47 0-64Z" transform="rotate(90)"/>
+                                <path d="M0-86Q15-61 0-42Q-15-61 0-86ZM0-64Q9-47 0-31Q-9-47 0-64Z" transform="rotate(120)"/>
+                                <path d="M0-86Q15-61 0-42Q-15-61 0-86ZM0-64Q9-47 0-31Q-9-47 0-64Z" transform="rotate(150)"/>
+                            </g>
+                        </svg>
+                        <svg class="home-star home-star-one" viewBox="0 0 40 40"><path d="m20 2 5 12 13 1-10 9 3 14-11-7-11 7 3-14L2 15l13-1 5-12Z" fill="currentColor"/></svg>
+                        <svg class="home-star home-star-two" viewBox="0 0 40 40"><path d="m20 2 5 12 13 1-10 9 3 14-11-7-11 7 3-14L2 15l13-1 5-12Z" fill="currentColor"/></svg>
+                        <svg class="home-star home-star-three" viewBox="0 0 40 40"><path d="m20 2 5 12 13 1-10 9 3 14-11-7-11 7 3-14L2 15l13-1 5-12Z" fill="currentColor"/></svg>
+                    </div>
+                @else
+                    <svg class="right-bg-ornament" viewBox="0 0 560 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="455" cy="95" r="215" fill="#e7c278" fill-opacity=".12"/>
+                        <circle cx="455" cy="95" r="190" stroke="#c5943b" stroke-opacity=".22" stroke-dasharray="5 7"/>
+                        <circle cx="455" cy="95" r="142" stroke="#8f1e24" stroke-opacity=".14"/>
+                        <path d="M455-20v230M340 95h230M374 14l162 162M536 14 374 176" stroke="#c5943b" stroke-opacity=".16"/>
+                        <path d="m455 56 8 31 31 8-31 8-8 31-8-31-31-8 31-8 8-31Z" fill="#c5943b" fill-opacity=".22"/>
+                    </svg>
+                @endif
                 <nav class="inline-nav" aria-label="Navegação principal">
                     <a class="brand" href="{{ route('home') }}">
                         <span class="brand-seal">JMF</span>
@@ -154,9 +194,15 @@
                 const tree = document.getElementById('hero-tree-svg');
                 if (!tree || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+                const home = tree.closest('.split-layout');
+                home?.classList.add('is-tree-intro');
                 tree.classList.add('is-intro');
                 window.setTimeout(() => tree.classList.add('is-shine'), 2900);
                 window.setTimeout(() => tree.classList.add('is-docking'), 3300);
+                window.setTimeout(() => {
+                    tree.classList.add('is-scene-ready');
+                    home?.classList.remove('is-tree-intro');
+                }, 4100);
             })();
         </script>
     @endif
