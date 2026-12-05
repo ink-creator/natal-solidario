@@ -54,34 +54,7 @@
                     <span class="art-year">Edição solidária</span>
                 </div>
                 <div class="art-canvas">
-                    @if (request()->routeIs('home'))
-                        @include('partials.tree-illustration')
-                    @else
-                        <svg class="art-svg" viewBox="0 0 320 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <circle cx="160" cy="170" r="118" fill="#fffdf8" fill-opacity=".4"/>
-                            <path d="M160 24l6 19 19 6-19 6-6 19-6-19-19-6 19-6 6-19Z" fill="#c5943b"/>
-                            <path d="M160 68 247 180H73L160 68Z" fill="#fffdf8" stroke="#c5943b" stroke-width="2"/>
-                            <path d="M160 118 267 248H53l107-130Z" fill="#ead8b8" stroke="#c5943b" stroke-width="2"/>
-                            <path d="M160 174 288 314H32l128-140Z" fill="#dfc79e" stroke="#c5943b" stroke-width="2"/>
-                            <path d="M115 145c29 17 61 17 90 0M87 214c47 24 99 24 146 0M56 278c64 29 144 29 208 0" stroke="#8f1e24" stroke-linecap="round" stroke-width="4"/>
-                            <circle cx="139" cy="148" r="6" fill="#c5943b"/><circle cx="190" cy="201" r="7" fill="#8f1e24"/>
-                            <circle cx="126" cy="254" r="7" fill="#8f1e24"/><circle cx="211" cy="267" r="7" fill="#c5943b"/>
-                            <rect x="151" y="314" width="18" height="27" fill="#7d5236"/>
-                            <path d="M28 342h264" stroke="#8e6419" stroke-linecap="round" stroke-width="2"/>
-                            <g transform="translate(48 286)">
-                                <rect y="12" width="62" height="42" fill="#fffdf8" stroke="#c5943b" stroke-width="2"/>
-                                <rect x="25" y="12" width="12" height="42" fill="#8f1e24"/>
-                                <rect x="-4" y="5" width="70" height="12" fill="#f8edd6" stroke="#c5943b" stroke-width="2"/>
-                                <path d="M31 5C21-7 11 1 22 6h9Zm0 0c10-12 20-4 9 1h-9Z" fill="#c5943b"/>
-                            </g>
-                            <g transform="translate(210 299)">
-                                <rect y="10" width="58" height="37" fill="#8f1e24"/>
-                                <rect x="23" y="10" width="12" height="37" fill="#f2d79c"/>
-                                <rect x="-4" y="3" width="66" height="11" fill="#a8262d" stroke="#c5943b"/>
-                                <path d="M29 3C19-8 9 0 20 4h9Zm0 0c10-11 20-3 9 1h-9Z" fill="#f2d79c"/>
-                            </g>
-                        </svg>
-                    @endif
+                    @include('partials.tree-illustration')
                 </div>
                 <div class="art-bottom">
                     <strong>Uma corrente de cuidado</strong>
@@ -90,50 +63,15 @@
             </aside>
 
             <div class="split-main">
-                @if (request()->routeIs('home'))
-                    <div class="home-ornaments" aria-hidden="true">
-                        <svg class="right-bg-ornament" viewBox="0 0 560 520" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="455" cy="95" r="215" fill="#e7c278" fill-opacity=".12"/>
-                            <circle cx="455" cy="95" r="190" stroke="#c5943b" stroke-opacity=".22" stroke-dasharray="5 7"/>
-                            <circle cx="455" cy="95" r="142" stroke="#8f1e24" stroke-opacity=".14"/>
-                            <path d="M455-20v230M340 95h230M374 14l162 162M536 14 374 176" stroke="#c5943b" stroke-opacity=".16"/>
-                            <path d="m455 56 8 31 31 8-31 8-8 31-8-31-31-8 31-8 8-31Z" fill="#c5943b" fill-opacity=".22"/>
-                        </svg>
-                        <svg class="home-mandala home-mandala-one" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <g transform="translate(100 100)" stroke="currentColor" stroke-width=".8">
-                                <circle r="82"/><circle r="61"/><circle r="39"/><circle r="17"/>
-                                <path d="M0-88Q17-62 0-39Q-17-62 0-88ZM0-66Q10-48 0-30Q-10-48 0-66Z"/>
-                                <path d="M0-88Q17-62 0-39Q-17-62 0-88ZM0-66Q10-48 0-30Q-10-48 0-66Z" transform="rotate(30)"/>
-                                <path d="M0-88Q17-62 0-39Q-17-62 0-88ZM0-66Q10-48 0-30Q-10-48 0-66Z" transform="rotate(60)"/>
-                                <path d="M0-88Q17-62 0-39Q-17-62 0-88ZM0-66Q10-48 0-30Q-10-48 0-66Z" transform="rotate(90)"/>
-                                <path d="M0-88Q17-62 0-39Q-17-62 0-88ZM0-66Q10-48 0-30Q-10-48 0-66Z" transform="rotate(120)"/>
-                                <path d="M0-88Q17-62 0-39Q-17-62 0-88ZM0-66Q10-48 0-30Q-10-48 0-66Z" transform="rotate(150)"/>
-                            </g>
-                        </svg>
-                        <svg class="home-mandala home-mandala-two" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <g transform="translate(100 100)" stroke="currentColor" stroke-width=".8">
-                                <circle r="84"/><circle r="64"/><circle r="42"/>
-                                <path d="M0-86Q15-61 0-42Q-15-61 0-86ZM0-64Q9-47 0-31Q-9-47 0-64Z"/>
-                                <path d="M0-86Q15-61 0-42Q-15-61 0-86ZM0-64Q9-47 0-31Q-9-47 0-64Z" transform="rotate(30)"/>
-                                <path d="M0-86Q15-61 0-42Q-15-61 0-86ZM0-64Q9-47 0-31Q-9-47 0-64Z" transform="rotate(60)"/>
-                                <path d="M0-86Q15-61 0-42Q-15-61 0-86ZM0-64Q9-47 0-31Q-9-47 0-64Z" transform="rotate(90)"/>
-                                <path d="M0-86Q15-61 0-42Q-15-61 0-86ZM0-64Q9-47 0-31Q-9-47 0-64Z" transform="rotate(120)"/>
-                                <path d="M0-86Q15-61 0-42Q-15-61 0-86ZM0-64Q9-47 0-31Q-9-47 0-64Z" transform="rotate(150)"/>
-                            </g>
-                        </svg>
-                        <svg class="home-star home-star-one" viewBox="0 0 40 40"><path d="m20 2 5 12 13 1-10 9 3 14-11-7-11 7 3-14L2 15l13-1 5-12Z" fill="currentColor"/></svg>
-                        <svg class="home-star home-star-two" viewBox="0 0 40 40"><path d="m20 2 5 12 13 1-10 9 3 14-11-7-11 7 3-14L2 15l13-1 5-12Z" fill="currentColor"/></svg>
-                        <svg class="home-star home-star-three" viewBox="0 0 40 40"><path d="m20 2 5 12 13 1-10 9 3 14-11-7-11 7 3-14L2 15l13-1 5-12Z" fill="currentColor"/></svg>
-                    </div>
-                @else
-                    <svg class="right-bg-ornament" viewBox="0 0 560 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <circle cx="455" cy="95" r="215" fill="#e7c278" fill-opacity=".12"/>
-                        <circle cx="455" cy="95" r="190" stroke="#c5943b" stroke-opacity=".22" stroke-dasharray="5 7"/>
-                        <circle cx="455" cy="95" r="142" stroke="#8f1e24" stroke-opacity=".14"/>
-                        <path d="M455-20v230M340 95h230M374 14l162 162M536 14 374 176" stroke="#c5943b" stroke-opacity=".16"/>
-                        <path d="m455 56 8 31 31 8-31 8-8 31-8-31-31-8 31-8 8-31Z" fill="#c5943b" fill-opacity=".22"/>
-                    </svg>
-                @endif
+                <div class="page-ornaments" aria-hidden="true">
+                    <span class="page-decoration page-compass"></span>
+                    <span class="page-decoration page-mandala"></span>
+                    <span class="page-decoration page-star page-star-one"></span>
+                    <span class="page-decoration page-star page-star-two"></span>
+                    <span class="page-decoration page-star page-star-three"></span>
+                    <span class="page-decoration page-star page-star-four"></span>
+                    <span class="page-decoration page-star page-star-five"></span>
+                </div>
                 <nav class="inline-nav" aria-label="Navegação principal">
                     <a class="brand" href="{{ route('home') }}">
                         <span class="brand-seal">JMF</span>
@@ -141,10 +79,10 @@
                     </a>
                     <div class="nav-links">
                         <a href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Início</a>
-                        <a href="{{ route('classes.login') }}" @if (request()->routeIs('classes.login')) aria-current="page" @endif>Área da turma</a>
+                        <a href="{{ route('admin.login') }}" @if (request()->routeIs('admin.login')) aria-current="page" @endif>Administração</a>
                         <a href="{{ route('classes.register') }}" @if (request()->routeIs('classes.register')) aria-current="page" @endif>Solicitar</a>
-                        <a class="nav-pill" href="{{ route('admin.login') }}" @if (request()->routeIs('admin.login')) aria-current="page" @endif>
-                            Administração
+                        <a class="nav-pill" href="{{ route('classes.login') }}" @if (request()->routeIs('classes.login')) aria-current="page" @endif>
+                            Área da turma
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
                         </a>
                     </div>

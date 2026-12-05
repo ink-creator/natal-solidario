@@ -307,10 +307,8 @@
           <g class="star-orbit-rotor">
             <g class="star-counter-rotor">
               <g class="star-glow top-star-group">
-            <!-- Halo radiante -->
-            <circle cx="250" cy="186" r="24" fill="#F5DF9E" opacity="0.32"/>
-            <polygon points="250,164 256,179 272,180 260,190 264,206 250,197 236,206 240,190 228,180 244,179" fill="url(#goldFill)" stroke="#8C6B32" stroke-width="1.1" stroke-linejoin="round"/>
-            <polygon points="250,171 253,181 263,182 255,188 258,198 250,192 242,198 245,188 237,182 247,181" fill="#FFF8E6" opacity="0.7"/>
+                <image class="tree-star-flare" href="{{ Vite::asset('estilo/svgs/estrela-brilho.svg') }}" x="214" y="150" width="72" height="72"/>
+                <image href="{{ Vite::asset('estilo/svgs/estrela-8-pontas.svg') }}" x="220" y="156" width="60" height="60"/>
           </g>
 
           <!-- =========================================================
