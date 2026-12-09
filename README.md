@@ -1,72 +1,75 @@
-# Natal Solidário
+<div align="center">
+  <h1>Natal Solidário</h1>
+  <p><strong>Mais organização para transformar solidariedade em ação.</strong></p>
+  <p>Uma plataforma para apoiar campanhas de arrecadação e aproximar comunidades escolares de quem precisa.</p>
+</div>
 
-Aplicação Laravel para solicitar e aprovar o acesso das turmas ao projeto.
+---
 
-## Configuração
+## Sobre o projeto
 
-Configure no `.env` as credenciais do MySQL e as credenciais administrativas:
+O Natal Solidário foi criado para ajudar escolas e instituições de ensino a organizar campanhas solidárias de fim de ano. A plataforma reúne em um só lugar as metas de arrecadação e a participação das turmas, facilitando a mobilização da comunidade escolar em torno de um objetivo comum.
 
-```dotenv
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=natal_solidario
-DB_USERNAME=seu_usuario
-DB_PASSWORD=sua_senha
-ADMIN_EMAIL=admin@instituicao.edu.br
-ADMIN_PASSWORD_HASH='$2y$...'
-```
+Com as informações organizadas, a equipe responsável pode acompanhar a campanha com mais clareza, enquanto as turmas têm um espaço dedicado para contribuir.
 
-Gere o hash da senha administrativa com o Laravel e copie o resultado para
-`ADMIN_PASSWORD_HASH` (não coloque a senha em texto puro no `.env`):
+## O que a plataforma oferece
+
+- Organização de campanhas e metas de arrecadação.
+- Acompanhamento das contribuições das turmas.
+- Espaços dedicados à administração e à participação escolar.
+- Uma visão centralizada para apoiar o planejamento da campanha.
+
+## Para quem é
+
+O projeto é voltado a escolas, instituições de ensino e grupos que desejam coordenar uma campanha de arrecadação com a participação de diferentes turmas.
+
+---
+
+## Baixar e executar
+
+### Requisitos
+
+- PHP 8.2 ou superior e Composer.
+- Node.js e npm.
+- MySQL.
+
+### Instalação
+
+Clone o repositório e instale as dependências do PHP:
 
 ```powershell
+git clone https://github.com/ink-creator/natal-solidario.git
+Set-Location natal-solidario
+composer install
+Copy-Item .env.example .env
+```
+
+Crie um banco de dados MySQL e edite o arquivo `.env` com os dados de conexão e o e-mail administrativo. Gere também o hash da senha administrativa:
+
+```powershell
+php artisan key:generate
 php artisan tinker
 ```
 
-No Tinker:
+No Tinker, gere o hash:
 
 ```php
-echo Illuminate\Support\Facades\Hash::make('defina-uma-senha-forte');
+Illuminate\Support\Facades\Hash::make('defina-uma-senha-forte')
 ```
 
-Em seguida, execute as migrations:
+Copie o resultado para `ADMIN_PASSWORD_HASH` no `.env` e configure `ADMIN_EMAIL` com o e-mail administrativo desejado. Depois, prepare o banco e instale as dependências da interface:
 
 ```powershell
 php artisan migrate
-```
-
-Se as configurações estiverem em cache, atualize-as após alterar o `.env`:
-
-```powershell
-php artisan config:clear
-```
-
-## Executar e testar
-
-Na primeira execução, instale as dependências de interface e inicie o Vite:
-
-```powershell
 npm install
-npm run dev
 ```
 
-Em outro terminal, inicie o Laravel com `php artisan serve` e abra a URL indicada. Para gerar os arquivos de interface sem manter o Vite aberto, use `npm run build`.
+### Iniciar
 
-1. Na página inicial, escolha **Solicitar acesso**, informe turma, e-mail institucional e senha.
-2. Se ainda não houver opções de turma, entre na **Área administrativa**, abra **Adicionar turmas** e cadastre os nomes que deseja disponibilizar (por exemplo, 1º, 2º e 3º Informática). Para adicionar várias de uma vez, informe um nome por linha.
-3. Na solicitação, escolha uma das turmas cadastradas. Tente entrar antes da aprovação: o sistema não permitirá o acesso à área da turma.
-4. Na administração, aprove a solicitação.
-5. Entre novamente como turma com o e-mail institucional e a senha cadastrados; a área da turma será exibida.
-
-Na tela **Adicionar turmas**, a administração também pode editar ou excluir opções. Renomear uma turma atualiza as solicitações e contas vinculadas. Excluir uma turma remove junto todas as solicitações e contas associadas, inclusive acessos aprovados.
-
-## Metas de arrecadação
-
-Na administração, abra **Metas** para cadastrar, editar ou excluir metas. Cada meta tem nome, quantidade-alvo e unidade; mínimo e máximo são opcionais. Ao criar um tópico, também é possível adicionar vários subtópicos na mesma tela. Para uma cesta, informe em cada subtópico a quantidade necessária daquele item por cesta. As turmas aprovadas veem a composição e registram separadamente quanto têm de cada item. O sistema calcula a equivalência por item (por exemplo, 10 kg para uma necessidade de 3 kg equivalem a 3 cestas e 1/3); o total de cestas possíveis é limitado pelo item com menor proporção. Nenhuma meta de exemplo é criada automaticamente. Excluir uma meta também apaga as quantidades registradas pelas turmas.
-
-Para executar os testes automatizados:
+Inicie a aplicação:
 
 ```powershell
-php artisan test
+composer run dev
 ```
+
+Abra [http://localhost:8000](http://localhost:8000) no navegador. Para encerrar, use `Ctrl+C` no terminal.
